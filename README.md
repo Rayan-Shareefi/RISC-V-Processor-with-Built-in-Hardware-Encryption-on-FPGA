@@ -105,4 +105,3 @@ against side-channel attacks, so do not use it to protect real secrets.
 - The Poly1305 core comes from [FPGA-House-AG/ChaCha20Poly1305](https://github.com/FPGA-House-AG/ChaCha20Poly1305)
   (BSD 3-Clause) and the Keccak round logic from the Keccak team (public domain); see the file headers.
 - The first software versions of the algorithms came from my project team.
-- Co-authored-by: Khalid-Alsalem <344888929+Khalid-engg@users.noreply.github.com>
