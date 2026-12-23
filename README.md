@@ -67,12 +67,24 @@ design fills about two thirds of the FPGA. Raw board outputs: [`results/`](resul
 - The checks: a testbench with 30 tests (RFC 8439 and Keccak-256 test values), the same values
   on the board, and an independent Python reference in [`scripts/`](scripts).
 
+## Where the code is
+
+| Folder or file | What is in it |
+|---|---|
+| [`neorv32-main/sw/example/demo_blink_led/`](neorv32-main/sw/example/demo_blink_led) | **All C programs for the board** (`my_crypto.c`, `file_crypto.c`, ...) and the `makefile`. The folder keeps the name of the NEORV32 example it started from. |
+| [`hw/crypto_accel.vhd`](hw/crypto_accel.vhd) | All the encryption hardware (VHDL) |
+| `Projects/Simple-Code/` | The Vivado project |
+| [`demo/`](demo) | The ready bitstream, test pictures and a detailed run guide |
+| [`results/`](results) | Raw outputs from the board |
+
 ## Can I run it?
+
+**Step-by-step guide: [HOWTO.md](HOWTO.md)** (what to install, then every command and click).
 
 | You have | What you can do |
 |---|---|
 | No board | Run the hardware in simulation with the free AMD Vivado (`hw\run_sim.bat`, 30 tests). The C versions of the algorithms run on any computer, without the speedup. |
-| A Cmod A7-35T | Load the ready bitstream `demo/neorv32_crypto.bit` and follow [`demo/HOW_TO_RUN.md`](demo/HOW_TO_RUN.md). |
+| A Cmod A7-35T | Load the ready bitstream `demo/neorv32_crypto.bit` and follow [HOWTO.md](HOWTO.md). |
 | Another FPGA board | Change the pin file (`Projects/Simple-Code/Simple-Code.srcs/constrs_1/new/Basys3_Master.xdc`, it holds the Cmod A7 pins) and rebuild in Vivado. AMD/Xilinx 7-series boards need the fewest changes. |
 
 To try it on Windows (from the project folder):
